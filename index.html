@@ -1,514 +1,1018 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <!-- Métadonnées essentielles pour le SEO et l'affichage -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY ST - Services de Restauration Élégante</title>
     
-    <!-- Titre et description pour le référencement Google -->
-    <title>Élégance Cocktails - Bar Mobile & Traiteur Premium</title>
-    <meta name="description" content="Service de bar à cocktails mobile et traiteur haut de gamme. Mariages, événements d'entreprise, fêtes privées. Devis gratuit.">
+    <!-- Liaison avec la feuille de style -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
-    <!-- Mots-clés pour le SEO -->
-    <meta name="keywords" content="bar mobile, cocktails, traiteur, mariage, événement, entreprise, buffet, mignardises">
-    
-    <!-- Liens vers les fichiers CSS et JavaScript -->
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍸</text></svg>">
+    <style>
+        /* Styles de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-color: #1a1a1a; /* Noir élégant */
+            --accent-color: #d4af37; /* Or */
+            --light-color: #f8f8f8; /* Blanc cassé */
+            --secondary-color: #333; /* Gris foncé */
+        }
+        
+        body {
+            background-color: var(--light-color);
+            color: var(--secondary-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* En-tête et navigation */
+        header {
+            background-color: var(--primary-color);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+        
+        .logo-text {
+            color: var(--accent-color);
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: var(--light-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+        
+        /* Sections générales */
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+        }
+        
+        .section-title h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        /* Bannière hero */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: var(--light-color);
+            text-align: center;
+            padding: 120px 0;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-color);
+            color: var(--accent-color);
+        }
+        
+        /* Section À propos */
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Section Services */
+        .services {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            font-size: 40px;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .price {
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 20px;
+            margin: 15px 0;
+        }
+        
+        /* Section Galerie */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .gallery-item {
+            height: 250px;
+            overflow: hidden;
+            border-radius: 8px;
+            position: relative;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Section Témoignages */
+        .testimonials {
+            background-color: #f0f0f0;
+        }
+        
+        .testimonials-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .testimonial {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            display: none;
+        }
+        
+        .testimonial.active {
+            display: block;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-author {
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+        
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            background-color: #ccc;
+            border-radius: 50%;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+        
+        .testimonial-dot.active {
+            background-color: var(--accent-color);
+        }
+        
+        /* Section Contact */
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .contact-form {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            text-align: center;
+            padding: 60px 0;
+        }
+        
+        .newsletter-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 16px;
+        }
+        
+        .newsletter-btn {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            border: none;
+            padding: 0 20px;
+            border-radius: 0 4px 4px 0;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        /* Pied de page */
+        footer {
+            background-color: var(--secondary-color);
+            color: var(--light-color);
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-column h3 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--light-color);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: var(--light-color);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                justify-content: center;
+                margin-bottom: 15px;
+            }
+            
+            nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 0 10px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input {
+                border-radius: 4px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-btn {
+                border-radius: 4px;
+                padding: 12px;
+            }
+        }
+    </style>
 </head>
 <body>
-    <!-- Navigation principale fixe en haut de page -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
+    <!-- En-tête avec logo et navigation -->
+    <header>
+        <div class="container header-content">
+            
             <!-- Logo de l'entreprise -->
-            <div class="nav-logo">
-                <span class="logo-icon">🍸</span>
-                <span class="logo-text">Élégance Cocktails</span>
+            <div class="logo">
+                <!-- Remplacez "logo.png" par le chemin de votre logo -->
+                <img src="img/PHOTO-2025-08-23-02-04-10.jpg" alt="MY ST Logo">
+                <div class="logo-text"></div>
             </div>
             
-            <!-- Menu de navigation -->
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="#accueil" class="nav-link">Accueil</a></li>
-                <li><a href="#services" class="nav-link">Services</a></li>
-                <li><a href="#portfolio" class="nav-link">Portfolio</a></li>
-                <li><a href="#temoignages" class="nav-link">Témoignages</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
+            <!-- Navigation principale -->
+            <nav>
+                <ul>
+                    <li><a href="#home">Accueil</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#gallery">Galerie</a></li>
+                    <li><a href="#testimonials">Témoignages</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
             
-            <!-- Bouton hamburger pour mobile -->
-            <div class="hamburger" id="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Section d'accueil avec hero banner -->
-    <section id="accueil" class="hero">
-        <div class="hero-content">
-            <!-- Titre principal accrocheur -->
-            <h1 class="hero-title">L'Art du Cocktail à Votre Service</h1>
-            <p class="hero-subtitle">Bar mobile premium, traiteur raffiné et mignardises d'exception pour vos événements inoubliables</p>
-            
-            <!-- Boutons d'action principaux -->
-            <div class="hero-buttons">
-                <a href="#contact" class="btn btn-primary">Demander un Devis</a>
-                <a href="#services" class="btn btn-secondary">Découvrir nos Services</a>
-            </div>
-        </div>
-        
-        <!-- Image de fond décorative -->
-        <div class="hero-image">
-            <img src="https://images.pexels.com/photos/1283219/pexels-photo-1283219.jpeg" alt="Cocktails élégants">
-        </div>
-    </section>
-
-    <!-- Section présentation de l'entreprise -->
-    <section id="entreprise" class="about">
+    <!-- Section bannière hero -->
+    <section class="hero" id="home">
         <div class="container">
-            <div class="about-content">
-                <!-- Colonne texte avec histoire et valeurs -->
-                <div class="about-text">
-                    <h2>Notre Histoire</h2>
-                    <p>Depuis 2018, <strong>Élégance Cocktails</strong> révolutionne l'art de recevoir avec passion et créativité. Notre équipe de mixologues professionnels transforme chaque événement en une expérience gustative unique.</p>
-                    
-                    <h3>Nos Valeurs</h3>
-                    <ul class="values-list">
-                        <li><strong>Excellence :</strong> Ingrédients premium et techniques artisanales</li>
-                        <li><strong>Créativité :</strong> Cocktails sur-mesure selon vos goûts</li>
-                        <li><strong>Service :</strong> Équipe professionnelle et souriante</li>
-                        <li><strong>Flexibilité :</strong> Solutions adaptées à tous budgets</li>
-                    </ul>
-                    
-                    <!-- Points forts de l'entreprise -->
-                    <div class="highlights">
-                        <div class="highlight-item">
-                            <span class="highlight-icon">🍹</span>
-                            <span>Bar mobile entièrement équipé</span>
-                        </div>
-                        <div class="highlight-item">
-                            <span class="highlight-icon">👨‍🍳</span>
-                            <span>Traiteur gastronomique</span>
-                        </div>
-                        <div class="highlight-item">
-                            <span class="highlight-icon">🧁</span>
-                            <span>Mignardises artisanales</span>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Image de présentation -->
-                <div class="about-image">
-                    <img src="https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg" alt="Équipe professionnelle">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Section détaillée des services et tarifs -->
-    <section id="services" class="services">
-        <div class="container">
-            <h2 class="section-title">Nos Services</h2>
             
-            <!-- Grille des différents services -->
-            <div class="services-grid">
-                <!-- Service 1: Bar à cocktails -->
-                <div class="service-card">
-                    <div class="service-icon">🍸</div>
-                    <h3>Bar à Cocktails Mobile</h3>
-                    <p>Bar entièrement équipé avec mixologue professionnel pour vos événements.</p>
-                    
-                    <!-- Liste des options disponibles -->
-                    <ul class="service-features">
-                        <li>✓ Bar complet avec verrerie premium</li>
-                        <li>✓ Mixologue professionnel inclus</li>
-                        <li>✓ Carte personnalisable (20+ cocktails)</li>
-                        <li>✓ Ingrédients frais et premium</li>
-                        <li>✓ Animation et spectacle</li>
-                    </ul>
-                    
-                    <!-- Tarification claire -->
-                    <div class="pricing">
-                        <div class="price-item">
-                            <span class="price">À partir de 450€</span>
-                            <span class="price-desc">4h - jusqu'à 50 personnes</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Service 2: Buffet mignardises -->
-                <div class="service-card">
-                    <div class="service-icon">🧁</div>
-                    <h3>Buffet Mignardises</h3>
-                    <p>Créations sucrées et salées raffinées pour émerveiller vos invités.</p>
-                    
-                    <ul class="service-features">
-                        <li>✓ Mignardises artisanales</li>
-                        <li>✓ Présentation soignée</li>
-                        <li>✓ Options végétariennes/vegan</li>
-                        <li>✓ Allergènes pris en compte</li>
-                        <li>✓ Livraison et installation</li>
-                    </ul>
-                    
-                    <div class="pricing">
-                        <div class="price-item">
-                            <span class="price">À partir de 8€</span>
-                            <span class="price-desc">par personne</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Service 3: Traiteur -->
-                <div class="service-card">
-                    <div class="service-icon">🍽️</div>
-                    <h3>Service Traiteur</h3>
-                    <p>Cuisine gastronomique française avec options internationales.</p>
-                    
-                    <ul class="service-features">
-                        <li>✓ Cuisine française traditionnelle</li>
-                        <li>✓ Spécialités méditerranéennes</li>
-                        <li>✓ Menu végétarien complet</li>
-                        <li>✓ Service à table ou buffet</li>
-                        <li>✓ Personnel de service inclus</li>
-                    </ul>
-                    
-                    <div class="pricing">
-                        <div class="price-item">
-                            <span class="price">À partir de 35€</span>
-                            <span class="price-desc">par personne</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <!-- Titre principal -->
+            <h1>MY ST - Expériences Culinaires Exceptionnelles</h1>
+            
+            <!-- Description de l'entreprise -->
+            <p>Des services de restauration haut de gamme pour vos événements spéciaux. Bar à cocktails mobile, mignardises personnalisées et service traiteur sur mesure.</p>
             
             <!-- Bouton d'appel à l'action -->
-            <div class="services-cta">
-                <a href="#contact" class="btn btn-primary">Demander un Devis Personnalisé</a>
+            <a href="#contact" class="btn">Demander un devis</a>
+            
+        </div>
+    </section>
+
+    <!-- Section À propos -->
+    <section id="about">
+        <div class="container">
+            
+            <!-- Titre de section -->
+            <div class="section-title">
+                <h2>À propos de nous</h2>
+                <p>Découvrez notre histoire et nos valeurs</p>
+            </div>
+            
+            <!-- Contenu À propos -->
+            <div class="about-content">
+                
+                <!-- Texte de présentation -->
+                <div class="about-text">
+                    <h3>Notre histoire</h3>
+                    <p>Fondée en 2010, MY ST est née de la passion pour la gastronomie et le service événementiel. Notre équipe de chefs et mixologues expérimentés s'engage à créer des expériences culinaires mémorables pour chaque occasion.</p>
+                    <p>Nous croyons que la nourriture et les boissons sont bien plus que de simples consommations - ce sont des catalyseurs de connexion, de célébration et de création de souvenirs durables.</p>
+                    <h3>Nos valeurs</h3>
+                    <p>Qualité exceptionnelle, créativité sans limites et service personnalisé sont les piliers de notre philosophie. Chaque événement est unique, et nous nous adaptons à vos besoins spécifiques pour dépasser vos attentes.</p>
+                </div>
+                
+                <!-- Image illustrative -->
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80" alt="Présentation MY ST">
+                </div>
+                
             </div>
         </div>
     </section>
 
-    <!-- Section portfolio avec galerie photos -->
-    <section id="portfolio" class="portfolio">
+    <!-- Section Services -->
+    <section id="services" class="services">
         <div class="container">
-            <h2 class="section-title">Notre Portfolio</h2>
-            <p class="section-subtitle">Découvrez nos plus belles réalisations</p>
             
-            <!-- Filtres pour trier les images -->
-            <div class="portfolio-filters">
-                <button class="filter-btn active" data-filter="all">Tout</button>
-                <button class="filter-btn" data-filter="cocktails">Cocktails</button>
-                <button class="filter-btn" data-filter="buffets">Buffets</button>
-                <button class="filter-btn" data-filter="events">Événements</button>
+            <!-- Titre de section -->
+            <div class="section-title">
+                <h2>Nos services</h2>
+                <p>Des prestations sur mesure pour tous vos événements</p>
             </div>
             
-            <!-- Grille d'images du portfolio -->
-            <div class="portfolio-grid" id="portfolio-grid">
-                <!-- Images de cocktails -->
-                <div class="portfolio-item" data-category="cocktails">
-                    <img src="https://images.pexels.com/photos/1283219/pexels-photo-1283219.jpeg" alt="Cocktails signature">
-                    <div class="portfolio-overlay">
-                        <h4>Cocktails Signature</h4>
-                        <p>Mariage château de Versailles</p>
+            <!-- Grille des services -->
+            <div class="services-grid">
+                
+                <!-- Carte service 1 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cocktail"></i>
                     </div>
+                    <h3>Bar à cocktails mobile</h3>
+                    <p>Service de bar complet avec barman professionnel, sélection de spiritueux premium et créations signature personnalisables.</p>
+                    <div class="price">À partir de 500€</div>
+                    <ul>
+                        <li>Avec ou sans barman</li>
+                        <li>Choix de la carte</li>
+                        <li>Personnalisation des cocktails</li>
+                        <li>Équipement complet fourni</li>
+                    </ul>
                 </div>
                 
-                <div class="portfolio-item" data-category="cocktails">
-                    <img src="https://images.pexels.com/photos/1304540/pexels-photo-1304540.jpeg" alt="Bar mobile élégant">
-                    <div class="portfolio-overlay">
-                        <h4>Bar Mobile Premium</h4>
-                        <p>Événement d'entreprise</p>
+                <!-- Carte service 2 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cookie-bite"></i>
                     </div>
+                    <h3>Buffets de mignardises</h3>
+                    <p>Sélection de mini pâtisseries, canapés et gourmandises salées et sucrées, présentées avec élégance.</p>
+                    <div class="price">À partir de 15€/personne</div>
+                    <ul>
+                        <li>Personnalisation du menu</li>
+                        <li>Options végétariennes et sans allergènes</li>
+                        <li>Présentation créative</li>
+                        <li>Service compris</li>
+                    </ul>
                 </div>
                 
-                <!-- Images de buffets -->
-                <div class="portfolio-item" data-category="buffets">
-                    <img src="https://images.pexels.com/photos/1099680/pexels-photo-1099680.jpeg" alt="Buffet mignardises">
-                    <div class="portfolio-overlay">
-                        <h4>Buffet Mignardises</h4>
-                        <p>Anniversaire privé</p>
+                <!-- Carte service 3 -->
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-utensils"></i>
                     </div>
+                    <h3>Service traiteur</h3>
+                    <p>Cuisine raffinée pour tous types d'événements, du déjeuner d'affaires au dîner de gala.</p>
+                    <div class="price">Sur devis personnalisé</div>
+                    <ul>
+                        <li>Menu personnalisé</li>
+                        <li>Options végétariennes/végétaliennes</li>
+                        <li>Différents formats (buffet, assiette, etc.)</li>
+                        <li>Service en salle optionnel</li>
+                    </ul>
                 </div>
                 
-                <div class="portfolio-item" data-category="buffets">
-                    <img src="https://images.pexels.com/photos/1395967/pexels-photo-1395967.jpeg" alt="Desserts raffinés">
-                    <div class="portfolio-overlay">
-                        <h4>Desserts Raffinés</h4>
-                        <p>Gala de charité</p>
-                    </div>
-                </div>
-                
-                <!-- Images d'événements -->
-                <div class="portfolio-item" data-category="events">
-                    <img src="https://images.pexels.com/photos/1190298/pexels-photo-1190298.jpeg" alt="Mariage élégant">
-                    <div class="portfolio-overlay">
-                        <h4>Mariage de Rêve</h4>
-                        <p>Château de Fontainebleau</p>
-                    </div>
-                </div>
-                
-                <div class="portfolio-item" data-category="events">
-                    <img src="https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg" alt="Événement corporate">
-                    <div class="portfolio-overlay">
-                        <h4>Soirée Corporate</h4>
-                        <p>Lancement produit</p>
-                    </div>
-                </div>
             </div>
         </div>
     </section>
 
-    <!-- Section témoignages clients -->
-    <section id="temoignages" class="testimonials">
+    <!-- Section Galerie -->
+    <section id="gallery">
         <div class="container">
-            <h2 class="section-title">Témoignages Clients</h2>
             
-            <!-- Carrousel de témoignages -->
-            <div class="testimonials-slider" id="testimonials-slider">
+            <!-- Titre de section -->
+            <div class="section-title">
+                <h2>Galerie</h2>
+                <p>Quel-unes de nos réalisations</p>
+            </div>
+            
+            <!-- Grille galerie -->
+            <div class="gallery-grid">
+                
+                <!-- Élément galerie 1 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519677100203-a0e668c92439?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Cocktails artistiques">
+                </div>
+                
+                <!-- Élément galerie 2 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1559620192-032c4bc4674e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1229&q=80" alt="Mignardises">
+                </div>
+                
+                <!-- Élément galerie 3 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80" alt="Buffet élégant">
+                </div>
+                
+                <!-- Élément galerie 4 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Événement d'entreprise">
+                </div>
+                
+                <!-- Élément galerie 5 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Mariage">
+                </div>
+                
+                <!-- Élément galerie 6 -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Présentation créative">
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Témoignages -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            
+            <!-- Titre de section -->
+            <div class="section-title">
+                <h2>Témoignages</h2>
+                <p>Ce que nos clients disent de nous</p>
+            </div>
+            
+            <!-- Conteneur témoignages -->
+            <div class="testimonials-container">
+                
                 <!-- Témoignage 1 -->
-                <div class="testimonial-card active">
-                    <div class="testimonial-content">
-                        <div class="stars">★★★★★</div>
-                        <p>"Un service exceptionnel ! Les cocktails étaient délicieux et la présentation parfaite. Nos invités en parlent encore !"</p>
-                        <div class="testimonial-author">
-                            <strong>Marie Dubois</strong>
-                            <span>Mariage - Juin 2024</span>
-                        </div>
-                    </div>
+                <div class="testimonial active">
+                    <p class="testimonial-text">"MY ST a transformé notre mariage en une expérience vraiment magique. Le bar à cocktails personnalisé était la touche parfaite qui a impressionné tous nos invités."</p>
+                    <p class="testimonial-author">- Sophie et Thomas, Mariage</p>
                 </div>
                 
                 <!-- Témoignage 2 -->
-                <div class="testimonial-card">
-                    <div class="testimonial-content">
-                        <div class="stars">★★★★★</div>
-                        <p>"Professionnalisme remarquable pour notre événement d'entreprise. Le buffet était somptueux et le service impeccable."</p>
-                        <div class="testimonial-author">
-                            <strong>Jean-Pierre Martin</strong>
-                            <span>Événement Corporate - Mai 2024</span>
-                        </div>
-                    </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"Service traiteur exceptionnel pour notre événement d'entreprise. La qualité de la nourriture et le professionnalisme de l'équipe ont dépassé toutes nos attentes."</p>
+                    <p class="testimonial-author">- Marc, Directeur Marketing</p>
                 </div>
                 
                 <!-- Témoignage 3 -->
-                <div class="testimonial-card">
-                    <div class="testimonial-content">
-                        <div class="stars">★★★★★</div>
-                        <p>"Les mignardises étaient un vrai régal ! Présentation artistique et saveurs exceptionnelles. Je recommande vivement !"</p>
-                        <div class="testimonial-author">
-                            <strong>Sophie Leroy</strong>
-                            <span>Anniversaire - Avril 2024</span>
-                        </div>
-                    </div>
+                <div class="testimonial">
+                    <p class="testimonial-text">"Les mignardises étaient non seulement délicieuses mais aussi magnifiquement présentées. Nos invités n'arrêtaient pas d'en parler !"</p>
+                    <p class="testimonial-author">- Claire, Événement privé</p>
                 </div>
-            </div>
-            
-            <!-- Indicateurs de navigation pour le carrousel -->
-            <div class="testimonial-dots">
-                <span class="dot active" data-slide="0"></span>
-                <span class="dot" data-slide="1"></span>
-                <span class="dot" data-slide="2"></span>
+                
+                <!-- Navigation témoignages -->
+                <div class="testimonial-nav">
+                    <div class="testimonial-dot active" data-index="0"></div>
+                    <div class="testimonial-dot" data-index="1"></div>
+                    <div class="testimonial-dot" data-index="2"></div>
+                </div>
+                
             </div>
         </div>
     </section>
 
-    <!-- Section formulaire de contact et devis -->
-    <section id="contact" class="contact">
+    <!-- Section Contact -->
+    <section id="contact">
         <div class="container">
-            <h2 class="section-title">Demande de Devis</h2>
-            <p class="section-subtitle">Parlez-nous de votre projet, nous vous répondrons sous 24h</p>
             
-            <div class="contact-content">
-                <!-- Formulaire de contact -->
-                <div class="contact-form-container">
-                    <form class="contact-form" id="contact-form">
-                        <!-- Informations personnelles -->
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="nom">Nom *</label>
-                                <input type="text" id="nom" name="nom" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="prenom">Prénom *</label>
-                                <input type="text" id="prenom" name="prenom" required>
-                            </div>
-                        </div>
-                        
-                        <!-- Contact -->
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="email">Email *</label>
-                                <input type="email" id="email" name="email" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="telephone">Téléphone</label>
-                                <input type="tel" id="telephone" name="telephone">
-                            </div>
-                        </div>
-                        
-                        <!-- Détails de l'événement -->
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="type-evenement">Type d'événement *</label>
-                                <select id="type-evenement" name="type-evenement" required>
-                                    <option value="">Sélectionnez...</option>
-                                    <option value="mariage">Mariage</option>
-                                    <option value="entreprise">Événement d'entreprise</option>
-                                    <option value="anniversaire">Anniversaire</option>
-                                    <option value="autre">Autre</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="nombre-invites">Nombre d'invités *</label>
-                                <input type="number" id="nombre-invites" name="nombre-invites" min="1" required>
-                            </div>
-                        </div>
-                        
-                        <!-- Date et lieu -->
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="date-evenement">Date souhaitée</label>
-                                <input type="date" id="date-evenement" name="date-evenement">
-                            </div>
-                            <div class="form-group">
-                                <label for="lieu">Lieu (ville)</label>
-                                <input type="text" id="lieu" name="lieu">
-                            </div>
-                        </div>
-                        
-                        <!-- Services souhaités -->
-                        <div class="form-group">
-                            <label>Services souhaités *</label>
-                            <div class="checkbox-group">
-                                <label class="checkbox-label">
-                                    <input type="checkbox" name="services" value="bar-cocktails">
-                                    <span>Bar à cocktails mobile</span>
-                                </label>
-                                <label class="checkbox-label">
-                                    <input type="checkbox" name="services" value="mignardises">
-                                    <span>Buffet mignardises</span>
-                                </label>
-                                <label class="checkbox-label">
-                                    <input type="checkbox" name="services" value="traiteur">
-                                    <span>Service traiteur</span>
-                                </label>
-                            </div>
-                        </div>
-                        
-                        <!-- Message personnalisé -->
-                        <div class="form-group">
-                            <label for="message">Décrivez votre projet</label>
-                            <textarea id="message" name="message" rows="4" placeholder="Parlez-nous de vos attentes, thème, budget approximatif..."></textarea>
-                        </div>
-                        
-                        <!-- Bouton d'envoi -->
-                        <button type="submit" class="btn btn-primary btn-full">Envoyer ma Demande</button>
-                    </form>
-                </div>
+            <!-- Titre de section -->
+            <div class="section-title">
+                <h2>Contact</h2>
+                <p>Discutons de votre prochain événement</p>
+            </div>
+            
+            <!-- Conteneur contact -->
+            <div class="contact-container">
                 
                 <!-- Informations de contact -->
                 <div class="contact-info">
-                    <h3>Contactez-nous</h3>
+                    <h3>Coordonnées</h3>
                     
-                    <div class="contact-item">
-                        <span class="contact-icon">📞</span>
-                        <div>
-                            <strong>Téléphone</strong>
-                            <p>06 12 34 56 78</p>
+                    <!-- Détail contact 1 -->
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
                         </div>
+                        <p>123 Avenue de la Gastronomie, 75000 Paris</p>
                     </div>
                     
-                    <div class="contact-item">
-                        <span class="contact-icon">✉️</span>
-                        <div>
-                            <strong>Email</strong>
-                            <p>contact@elegance-cocktails.fr</p>
+                    <!-- Détail contact 2 -->
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
                         </div>
+                        <p>+33 1 23 45 67 89</p>
                     </div>
                     
-                    <div class="contact-item">
-                        <span class="contact-icon">📍</span>
-                        <div>
-                            <strong>Zone d'intervention</strong>
-                            <p>Île-de-France et régions limitrophes</p>
+                    <!-- Détail contact 3 -->
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
                         </div>
+                        <p>contact@myst-restauration.com</p>
                     </div>
                     
-                    <div class="contact-item">
-                        <span class="contact-icon">⏰</span>
-                        <div>
-                            <strong>Disponibilité</strong>
-                            <p>7j/7 - Réponse sous 24h</p>
+                    <!-- Détail contact 4 -->
+                    <div class="contact-detail">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
                         </div>
+                        <p>Lun-Ven: 9h-18h | Sam: 10h-16h</p>
                     </div>
+                    
                 </div>
+                
+                <!-- Formulaire de contact -->
+                <div class="contact-form">
+                    <h3>Demande de devis</h3>
+                    
+                    <!-- Formulaire -->
+                    <form id="quoteForm">
+                        
+                        <!-- Groupe formulaire 1 -->
+                        <div class="form-group">
+                            <label for="name">Nom complet</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <!-- Groupe formulaire 2 -->
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <!-- Groupe formulaire 3 -->
+                        <div class="form-group">
+                            <label for="phone">Téléphone</label>
+                            <input type="tel" id="phone" name="phone">
+                        </div>
+                        
+                        <!-- Groupe formulaire 4 -->
+                        <div class="form-group">
+                            <label for="eventType">Type d'événement</label>
+                            <select id="eventType" name="eventType" required>
+                                <option value="">Sélectionnez une option</option>
+                                <option value="mariage">Mariage</option>
+                                <option value="entreprise">Événement d'entreprise</option>
+                                <option value="prive">Événement privé</option>
+                                <option value="autre">Autre</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Groupe formulaire 5 -->
+                        <div class="form-group">
+                            <label for="date">Date prévue</label>
+                            <input type="date" id="date" name="date">
+                        </div>
+                        
+                        <!-- Groupe formulaire 6 -->
+                        <div class="form-group">
+                            <label for="guests">Nombre d'invités</label>
+                            <input type="number" id="guests" name="guests" min="1">
+                        </div>
+                        
+                        <!-- Groupe formulaire 7 -->
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Décrivez vos besoins et préférences..."></textarea>
+                        </div>
+                        
+                        <!-- Bouton soumission -->
+                        <button type="submit" class="btn">Envoyer la demande</button>
+                        
+                    </form>
+                </div>
+                
             </div>
         </div>
     </section>
 
-    <!-- Section newsletter pour marketing -->
+    <!-- Section Newsletter -->
     <section class="newsletter">
         <div class="container">
-            <div class="newsletter-content">
-                <h3>Restez Informé</h3>
-                <p>Recevez nos offres spéciales et nouveautés en avant-première</p>
-                
-                <!-- Formulaire d'inscription newsletter -->
-                <form class="newsletter-form" id="newsletter-form">
-                    <input type="email" placeholder="Votre adresse email" required>
-                    <button type="submit" class="btn btn-primary">S'inscrire</button>
-                </form>
-            </div>
+            
+            <!-- Titre section -->
+            <h2>Restez informé</h2>
+            
+            <!-- Description newsletter -->
+            <p>Inscrivez-vous à notre newsletter pour recevoir nos offres spéciales et actualités</p>
+            
+            <!-- Formulaire newsletter -->
+            <form class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Votre email" required>
+                <button type="submit" class="newsletter-btn">S'inscrire</button>
+            </form>
+            
         </div>
     </section>
 
-    <!-- Pied de page avec informations légales -->
-    <footer class="footer">
+    <!-- Pied de page -->
+    <footer>
         <div class="container">
+            
+            <!-- Contenu pied de page -->
             <div class="footer-content">
-                <!-- Informations entreprise -->
-                <div class="footer-section">
-                    <h4>Élégance Cocktails</h4>
-                    <p>L'art du cocktail et de la gastronomie pour vos événements d'exception.</p>
-                    
-                    <!-- Réseaux sociaux -->
+                
+                <!-- Colonne 1 -->
+                <div class="footer-column">
+                    <h3>MY ST</h3>
+                    <p>Services de restauration d'exception pour tous vos événements spéciaux. Bar à cocktails mobile, mignardises et service traiteur sur mesure.</p>
+                </div>
+                
+                <!-- Colonne 2 -->
+                <div class="footer-column">
+                    <h3>Liens rapides</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Accueil</a></li>
+                        <li><a href="#about">À propos</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#gallery">Galerie</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Colonne 3 -->
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#services">Bar à cocktails mobile</a></li>
+                        <li><a href="#services">Buffets de mignardises</a></li>
+                        <li><a href="#services">Service traiteur</a></li>
+                        <li><a href="#services">Événements d'entreprise</a></li>
+                        <li><a href="#services">Mariages</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Colonne 4 -->
+                <div class="footer-column">
+                    <h3>Suivez-nous</h3>
                     <div class="social-links">
-                        <a href="#" class="social-link">📘 Facebook</a>
-                        <a href="#" class="social-link">📷 Instagram</a>
-                        <a href="#" class="social-link">💼 LinkedIn</a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
                     </div>
                 </div>
                 
-                <!-- Liens rapides -->
-                <div class="footer-section">
-                    <h4>Liens Rapides</h4>
-                    <ul class="footer-links">
-                        <li><a href="#services">Nos Services</a></li>
-                        <li><a href="#portfolio">Portfolio</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                        <li><a href="#temoignages">Témoignages</a></li>
-                    </ul>
-                </div>
-                
-                <!-- Informations légales -->
-                <div class="footer-section">
-                    <h4>Informations</h4>
-                    <ul class="footer-links">
-                        <li><a href="#mentions-legales">Mentions légales</a></li>
-                        <li><a href="#cgv">CGV</a></li>
-                        <li><a href="#confidentialite">Confidentialité</a></li>
-                    </ul>
-                </div>
             </div>
             
             <!-- Copyright -->
-            <div class="footer-bottom">
-                <p>&copy; 2024 Élégance Cocktails. Tous droits réservés.</p>
+            <div class="copyright">
+                <p>&copy; 2025 MY ST. Tous droits réservés.</p>
             </div>
+            
         </div>
     </footer>
 
-    <!-- Lien vers le fichier JavaScript -->
-    <script src="script.js"></script>
+    <!-- Script JavaScript -->
+    <script>
+        // Fonction d'initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Gestionnaire de formulaire de contact
+            const quoteForm = document.getElementById('quoteForm');
+            if (quoteForm) {
+                quoteForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Merci pour votre demande ! Nous vous contacterons très rapidement.');
+                    quoteForm.reset();
+                });
+            }
+
+            // Gestionnaire de formulaire newsletter
+            const newsletterForm = document.querySelector('.newsletter-form');
+            if (newsletterForm) {
+                newsletterForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Merci de vous être abonné à notre newsletter !');
+                    newsletterForm.reset();
+                });
+            }
+
+            // Carrousel de témoignages
+            const testimonials = document.querySelectorAll('.testimonial');
+            const dots = document.querySelectorAll('.testimonial-dot');
+            let currentTestimonial = 0;
+
+            // Fonction pour afficher un témoignage spécifique
+            function showTestimonial(index) {
+                testimonials.forEach(testimonial => {
+                    testimonial.classList.remove('active');
+                });
+                
+                dots.forEach(dot => {
+                    dot.classList.remove('active');
+                });
+                
+                testimonials[index].classList.add('active');
+                dots[index].classList.add('active');
+                currentTestimonial = index;
+            }
+
+            // Ajout des écouteurs d'événements sur les points de navigation
+            dots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    showTestimonial(index);
+                });
+            });
+
+            // Défilement automatique des témoignages
+            setInterval(function() {
+                currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+                showTestimonial(currentTestimonial);
+            }, 5000);
+
+            // Navigation fluide
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+        });
+    </script>
 </body>
 </html>
